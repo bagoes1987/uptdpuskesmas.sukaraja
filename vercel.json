@@ -1,5 +1,5 @@
 {
-  "buildCommand": "",
+  "buildCommand": "node -e \"console.log('Vercel static demo ready')\"",
   "outputDirectory": "demo",
   "cleanUrls": true
 }
