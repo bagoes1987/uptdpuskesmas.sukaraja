@@ -1,0 +1,20 @@
+# UPTD Puskesmas Sukaraja - Hostinger Apache Configuration
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Paksa HTTPS saat sudah online di Hostinger (hapus tanda # jika SSL sudah aktif)
+    # RewriteCond %{HTTPS} !=on
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Lindungi file sensitif
+<FilesMatch "(^\.|database\.sql|PANDUAN-HOSTINGER\.md|config\.php)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

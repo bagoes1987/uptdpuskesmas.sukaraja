@@ -1,0 +1,15 @@
+# Local SQLite database & audit cache
+storage/*.sqlite
+.hallmark/
+
+# File proposal & aset mentah lokal (aset resmi sudah ada di assets/images/)
+Proposal-Penawaran-Website-UPTD-Puskesmas-Sukaraja.pdf
+logo-bagoestech.jpg
+FOTO PUSKESMAS SUKARAJA.jpeg
+logo puskesmas.png
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
