@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPTD Puskesmas Sukaraja</title>
+    <meta name="description" content="Website Resmi UPTD Puskesmas Sukaraja, Jln. Raya Desa Sukaraja, Kec. Buay Madang, Kab. OKU Timur, Sumatera Selatan. Layanan Rawat Jalan, UGD 24 Jam, Posyandu ILP, Jadwal Dokter, dan Berita Kesehatan.">
+    <link rel="icon" type="image/png" href="assets/images/logo-puskesmas.png">
+    <link rel="apple-touch-icon" href="assets/images/logo-puskesmas.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        pkm: {
+                            primary: '#1E7F4F',
+                            deep: '#145C39',
+                            leaf: '#34A867',
+                            mint: '#EAF6E4',
+                            soft: '#F4FBF1',
+                            slate: '#1F2937',
+                            ugd: '#DC2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="bg-white text-pkm-slate antialiased selection:bg-pkm-primary selection:text-white"
+      x-data="{
+        mobileMenu: false,
+        searchOpen: false,
+        searchQuery: '',
+        searchResults: { posts: [], services: [], doctors: [] },
+        searching: false,
+        async doSearch() {
+            if (this.searchQuery.trim().length < 2) {
+                this.searchResults = { posts: [], services: [], doctors: [] };
+                return;
+            }
+            this.searching = true;
+            try {
+                const res = await fetch('search-data.json');
+                const all = await res.json();
+                const kw = this.searchQuery.trim().toLowerCase();
+                this.searchResults = {
+                    posts: all.posts.filter(i => (i.title + ' ' + i.category).toLowerCase().includes(kw)).slice(0,5),
+                    services: all.services.filter(i => (i.name + ' ' + i.cluster + ' ' + i.schedule).toLowerCase().includes(kw)).slice(0,5),
+                    doctors: all.doctors.filter(i => (i.name + ' ' + i.poli + ' ' + i.role_title).toLowerCase().includes(kw)).slice(0,5)
+                };
+            } catch (err) {
+                console.error(err);
+            } finally {
+                this.searching = false;
+            }
+        }
+      }"
+      @keydown.escape.window="searchOpen = false; mobileMenu = false">
+
+    <!-- Top Utility Bar (Hijau Tua Gedung) -->
+    <div class="bg-pkm-deep text-white text-xs border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://maps.google.com/?q=UPTD+Puskesmas+Sukaraja+Buay+Madang+OKU+Timur" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-100 hover:text-white transition truncate max-w-full sm:max-w-md lg:max-w-none">
+                <svg class="w-3.5 h-3.5 shrink-0 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span class="truncate">Jln. Raya Desa Sukaraja, Kec. Buay Madang, Kab. OKU Timur, Sumatera Selatan</span>
+            </a>
+            <div class="hidden md:flex items-center gap-4">
+                <a href="tel:0735481000" class="inline-flex items-center gap-1.5 text-emerald-100 hover:text-white transition">
+                    <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <span>(0735) 481-000</span>
+                </a>
+                <a href="https://wa.me/6281278901234" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-100 hover:text-white transition">
+                    <span>WA Info</span>
+                </a>
+                <a href="https://wa.me/6281278905678?text=Halo%20UGD%2024%20Jam%20UPTD%20Puskesmas%20Sukaraja" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-red-600/95 hover:bg-red-600 text-white font-semibold px-2.5 py-0.5 rounded-full transition">
+                    <span class="w-2 h-2 rounded-full bg-white ugd-dot"></span>
+                    <span>UGD 24 JAM</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <img src="assets/images/logo-puskesmas.png" alt="Logo UPTD Puskesmas Sukaraja" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform group-hover:scale-105 object-contain">                    <div class="leading-tight">
+                        <span class="block text-sm sm:text-base font-extrabold text-pkm-deep tracking-tight">UPTD Puskesmas Sukaraja</span>
+                        <span class="block text-[11px] sm:text-xs font-medium text-emerald-700">Kec. Buay Madang · Kab. OKU Timur</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1">
+                                            <a href="index.html"
+                           class="px-3.5 py-2 rounded-full text-sm font-semibold transition bg-pkm-mint text-pkm-deep">
+                            Beranda                        </a>
+                                            <a href="profil.html"
+                           class="px-3.5 py-2 rounded-full text-sm font-semibold transition text-gray-700 hover:text-pkm-primary hover:bg-emerald-50/70">
+                            Profil                        </a>
+                                            <a href="layanan.html"
+                           class="px-3.5 py-2 rounded-full text-sm font-semibold transition text-gray-700 hover:text-pkm-primary hover:bg-emerald-50/70">
+                            Layanan                        </a>
+                                            <a href="jadwal.html"
+                           class="px-3.5 py-2 rounded-full text-sm font-semibold transition text-gray-700 hover:text-pkm-primary hover:bg-emerald-50/70">
+                            Jadwal                        </a>
+                                            <a href="berita.html"
+                           class="px-3.5 py-2 rounded-full text-sm font-semibold transition text-gray-700 hover:text-pkm-primary hover:bg-emerald-50/70">
+                            Berita & Info                        </a>
+                                            <a href="kontak.html"
+                           class="px-3.5 py-2 rounded-full text-sm font-semibold transition text-gray-700 hover:text-pkm-primary hover:bg-emerald-50/70">
+                            Kontak                        </a>
+                                    </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button @click="searchOpen = true; $nextTick(() => $refs.searchInput.focus())"
+                            type="button"
+                            aria-label="Cari layanan, dokter, atau berita"
+                            class="p-2.5 rounded-full text-gray-600 hover:text-pkm-primary hover:bg-pkm-mint transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </button>
+
+                    <a href="pendaftaran.html"
+                       class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-pkm-primary to-pkm-leaf hover:from-pkm-deep hover:to-pkm-primary text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-sm hover:shadow transition">
+                        <span>Pendaftaran</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button @click="mobileMenu = !mobileMenu"
+                            type="button"
+                            aria-label="Buka menu navigasi"
+                            class="lg:hidden p-2.5 rounded-xl bg-pkm-mint text-pkm-deep hover:bg-emerald-200/70 transition">
+                        <svg x-show="!mobileMenu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        <svg x-show="mobileMenu" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div x-show="mobileMenu" x-cloak x-transition
+             class="lg:hidden border-t border-emerald-100 bg-white shadow-xl">
+            <div class="px-4 pt-3 pb-5 space-y-1.5">
+                                    <a href="index.html"
+                       class="block px-4 py-3 rounded-xl text-sm font-semibold bg-pkm-mint text-pkm-deep">
+                        Beranda                    </a>
+                                    <a href="profil.html"
+                       class="block px-4 py-3 rounded-xl text-sm font-semibold text-gray-700 hover:bg-emerald-50">
+                        Profil                    </a>
+                                    <a href="layanan.html"
+                       class="block px-4 py-3 rounded-xl text-sm font-semibold text-gray-700 hover:bg-emerald-50">
+                        Layanan                    </a>
+                                    <a href="jadwal.html"
+                       class="block px-4 py-3 rounded-xl text-sm font-semibold text-gray-700 hover:bg-emerald-50">
+                        Jadwal                    </a>
+                                    <a href="berita.html"
+                       class="block px-4 py-3 rounded-xl text-sm font-semibold text-gray-700 hover:bg-emerald-50">
+                        Berita & Info                    </a>
+                                    <a href="kontak.html"
+                       class="block px-4 py-3 rounded-xl text-sm font-semibold text-gray-700 hover:bg-emerald-50">
+                        Kontak                    </a>
+                                <div class="pt-3 grid grid-cols-2 gap-2">
+                    <a href="pendaftaran.html" class="text-center bg-pkm-primary text-white text-sm font-bold py-3 rounded-xl shadow-sm">
+                        Pendaftaran
+                    </a>
+                    <a href="https://wa.me/6281278905678?text=Halo%20UGD%2024%20Jam%20UPTD%20Puskesmas%20Sukaraja" target="_blank" rel="noopener"
+                       class="text-center bg-red-600 text-white text-sm font-bold py-3 rounded-xl shadow-sm">
+                        UGD 24 Jam
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Running Text Marquee -->
+        <div class="bg-gradient-to-r from-pkm-deep via-pkm-primary to-pkm-deep text-white text-xs sm:text-sm py-2 overflow-hidden border-b border-emerald-800/40">
+        <div class="marquee-track">
+            <span class="px-8 font-medium tracking-wide">Selamat datang di Website Resmi UPTD Puskesmas Sukaraja Kec. Buay Madang Kab. OKU Timur • Layanan UGD &amp; Persalinan Buka 24 Jam • Pendaftaran Rawat Jalan dapat menggunakan Mobile JKN • Mari wujudkan Zona Integritas menuju Wilayah Bebas dari Korupsi (WBK).</span>
+            <span class="px-8 font-medium tracking-wide">Selamat datang di Website Resmi UPTD Puskesmas Sukaraja Kec. Buay Madang Kab. OKU Timur • Layanan UGD &amp; Persalinan Buka 24 Jam • Pendaftaran Rawat Jalan dapat menggunakan Mobile JKN • Mari wujudkan Zona Integritas menuju Wilayah Bebas dari Korupsi (WBK).</span>
+        </div>
+    </div>
+    
+    <!-- Global Search Modal (Command Palette style ala RS Persahabatan) -->
+    <div x-show="searchOpen" x-cloak x-transition.opacity
+         class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 px-4"
+         @click.self="searchOpen = false">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden border border-emerald-100">
+            <div class="flex items-center gap-3 px-5 py-4 border-b border-gray-100">
+                <svg class="w-5 h-5 text-pkm-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input x-ref="searchInput"
+                       x-model="searchQuery"
+                       @input.debounce.250ms="doSearch()"
+                       type="text"
+                       placeholder="Cari dokter, poli layanan, atau berita kesehatan..."
+                       class="w-full text-sm sm:text-base focus:outline-none text-gray-800 placeholder-gray-400">
+                <button @click="searchOpen = false" class="text-xs font-semibold text-gray-400 hover:text-gray-600 px-2 py-1 rounded-lg bg-gray-100">ESC</button>
+            </div>
+            <div class="max-h-[60vh] overflow-y-auto p-5 space-y-5">
+                <template x-if="searchQuery.trim().length < 2">
+                    <div class="text-center py-6 text-sm text-gray-500">
+                        Ketik minimal 2 huruf untuk mencari <strong>dokter</strong>, <strong>layanan poli</strong>, atau <strong>berita</strong>.
+                    </div>
+                </template>
+                <template x-if="searching">
+                    <div class="text-center py-6 text-sm text-pkm-primary font-medium">Mencari...</div>
+                </template>
+                <template x-if="!searching && searchQuery.trim().length >= 2">
+                    <div class="space-y-4">
+                        <template x-if="searchResults.services.length > 0">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-pkm-primary mb-2">Layanan & Poli</p>
+                                <div class="space-y-1.5">
+                                    <template x-for="item in searchResults.services" :key="'s'+item.id">
+                                        <a href="layanan.html" class="block p-3 rounded-xl hover:bg-pkm-mint transition">
+                                            <div class="font-semibold text-sm text-gray-900" x-text="item.name"></div>
+                                            <div class="text-xs text-gray-500" x-text="item.schedule"></div>
+                                        </a>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                        <template x-if="searchResults.doctors.length > 0">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-pkm-primary mb-2">Dokter & Tenaga Kesehatan</p>
+                                <div class="space-y-1.5">
+                                    <template x-for="item in searchResults.doctors" :key="'d'+item.id">
+                                        <a href="jadwal.html" class="block p-3 rounded-xl hover:bg-pkm-mint transition">
+                                            <div class="font-semibold text-sm text-gray-900" x-text="item.name"></div>
+                                            <div class="text-xs text-gray-500" x-text="item.poli + ' • ' + item.schedule_days + ' (' + item.schedule_hours + ')'"></div>
+                                        </a>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                        <template x-if="searchResults.posts.length > 0">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-pkm-primary mb-2">Berita & Edukasi</p>
+                                <div class="space-y-1.5">
+                                    <template x-for="item in searchResults.posts" :key="'p'+item.id">
+                                        <a :href="'berita-' + item.slug + '.html'" class="block p-3 rounded-xl hover:bg-pkm-mint transition">
+                                            <div class="font-semibold text-sm text-gray-900" x-text="item.title"></div>
+                                            <div class="text-xs text-gray-500" x-text="item.category"></div>
+                                        </a>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                        <template x-if="searchResults.services.length === 0 && searchResults.doctors.length === 0 && searchResults.posts.length === 0">
+                            <div class="text-center py-6 text-sm text-gray-500">
+                                Tidak ditemukan hasil untuk "<span class="font-semibold" x-text="searchQuery"></span>".
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+
+<!-- Popup Informasi Awal (bisa diatur dari /admin/pengaturan.php) -->
+<div x-data="{ open: !sessionStorage.getItem('pkm_popup_closed') }"
+     x-show="open" x-cloak x-transition.opacity
+     class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+     @click.self="open = false; sessionStorage.setItem('pkm_popup_closed', '1')">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-emerald-100">
+        <div class="relative h-44 bg-pkm-deep">
+            <img src="assets/images/gedung-puskesmas.jpg" alt="UPTD Puskesmas Sukaraja" class="w-full h-full object-cover opacity-80">
+            <div class="absolute inset-0 bg-gradient-to-t from-pkm-deep/90 via-pkm-deep/40 to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-white/95 text-pkm-deep text-xs font-extrabold px-3 py-1 rounded-full shadow">INFORMASI TERKINI</span>
+            <button @click="open = false; sessionStorage.setItem('pkm_popup_closed', '1')"
+                    aria-label="Tutup popup"
+                    class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition">✕</button>
+            <h3 class="absolute bottom-4 left-5 right-5 text-white font-extrabold text-lg leading-snug">Layanan Cek Kesehatan Gratis (CKG) &amp; UGD 24 Jam</h3>
+        </div>
+        <div class="p-6 space-y-4">
+            <p class="text-sm text-gray-600 leading-relaxed">UPTD Puskesmas Sukaraja melayani Cek Kesehatan Gratis bagi warga yang berulang tahun serta layanan UGD 24 Jam setiap hari. Bawalah KTP/KK atau kartu BPJS/KIS saat berkunjung.</p>
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <a href="pendaftaran.html" class="px-4 py-2.5 rounded-full bg-pkm-mint text-pkm-deep text-xs font-bold hover:bg-emerald-200/70 transition">Panduan Pendaftaran</a>
+                <button @click="open = false; sessionStorage.setItem('pkm_popup_closed', '1')"
+                        class="px-5 py-2.5 rounded-full bg-pkm-primary hover:bg-pkm-deep text-white text-xs font-bold transition">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 1. HERO BANNER + QUICK ACTION DOCK -->
+<section class="relative">
+    <div class="relative min-h-[470px] sm:min-h-[540px] flex items-center overflow-hidden bg-pkm-deep">
+        <img src="assets/images/gedung-puskesmas.jpg"
+             alt="Gedung UPTD Puskesmas Sukaraja Kec. Buay Madang Kab. OKU Timur"
+             class="absolute inset-0 w-full h-full object-cover object-center scale-100">
+        <!-- Overlay gradasi hijau khas gedung -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0F4A2D]/90 via-[#1E7F4F]/75 to-[#145C39]/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0F4A2D]/85 via-transparent to-transparent"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 pb-28 sm:pb-32 w-full">
+            <div class="max-w-2xl space-y-5">
+                <div class="inline-flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-bold px-3.5 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+                        Dinas Kesehatan Kab. OKU Timur
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-red-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
+                        <span class="w-2 h-2 rounded-full bg-white ugd-dot"></span>
+                        UGD & Persalinan 24 Jam
+                    </span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight">
+                    Melayani dengan Sepenuh Hati untuk Masyarakat Sehat
+                </h1>
+                <p class="text-sm sm:text-base text-emerald-50/95 leading-relaxed max-w-xl">
+                    Melayani dengan Sepenuh Hati, Profesional, dan Ramah untuk Masyarakat Sehat Buay Madang. Berlokasi di Jln. Raya Desa Sukaraja, Kec. Buay Madang, Kab. OKU Timur, Sumatera Selatan.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <a href="pendaftaran.html" class="inline-flex items-center gap-2 bg-white text-pkm-deep hover:bg-pkm-mint font-extrabold text-sm px-6 py-3.5 rounded-full shadow-lg transition">
+                        <span>Pendaftaran Layanan</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </a>
+                    <a href="jadwal.html" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-bold text-sm px-6 py-3.5 rounded-full transition">
+                        <span>Lihat Jadwal Dokter</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK ACTION DOCK (Menempel di bawah Hero, ala RS Persahabatan) -->
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 sm:-mt-20">
+        <div class="bg-white rounded-3xl shadow-xl border border-emerald-100 p-4 sm:p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                <!-- Search Box -->
+                <div class="lg:col-span-4">
+                    <label class="block text-[11px] font-extrabold uppercase tracking-wider text-pkm-primary mb-1.5">Cari Dokter, Poli, atau Berita</label>
+                    <button @click="searchOpen = true; $nextTick(() => $refs.searchInput.focus())"
+                            type="button"
+                            class="w-full flex items-center justify-between gap-2 bg-pkm-soft hover:bg-pkm-mint border border-emerald-200/80 text-gray-500 text-sm px-4 py-3 rounded-2xl transition text-left">
+                        <span class="truncate">Ketik poli, nama dokter, info...</span>
+                        <svg class="w-4 h-4 text-pkm-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </button>
+                </div>
+
+                <!-- 5 Quick Action Cards -->
+                <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
+                    <a href="pendaftaran.html" class="group flex flex-col items-center justify-center text-center p-3 rounded-2xl bg-pkm-soft hover:bg-pkm-primary hover:text-white border border-emerald-100 transition">
+                        <span class="w-10 h-10 rounded-xl bg-white text-pkm-primary shadow-sm flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                        </span>
+                        <span class="text-xs font-bold leading-tight">Daftar Online</span>
+                    </a>
+
+                    <a href="jadwal.html" class="group flex flex-col items-center justify-center text-center p-3 rounded-2xl bg-pkm-soft hover:bg-pkm-primary hover:text-white border border-emerald-100 transition">
+                        <span class="w-10 h-10 rounded-xl bg-white text-pkm-primary shadow-sm flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        </span>
+                        <span class="text-xs font-bold leading-tight">Jadwal Dokter</span>
+                    </a>
+
+                    <a href="layanan.html" class="group flex flex-col items-center justify-center text-center p-3 rounded-2xl bg-pkm-soft hover:bg-pkm-primary hover:text-white border border-emerald-100 transition">
+                        <span class="w-10 h-10 rounded-xl bg-white text-pkm-primary shadow-sm flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        </span>
+                        <span class="text-xs font-bold leading-tight">Layanan Poli</span>
+                    </a>
+
+                    <a href="layanan.html#ugd" class="group flex flex-col items-center justify-center text-center p-3 rounded-2xl bg-red-50 hover:bg-red-600 hover:text-white border border-red-100 transition">
+                        <span class="w-10 h-10 rounded-xl bg-white text-red-600 shadow-sm flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16V8a2 2 0 012-2h9v10m-11 0h2m12 0h2a1 1 0 001-1v-3.5a2 2 0 00-.59-1.41l-2.5-2.5A2 2 0 0016.5 7H14m-5 2v4m-2-2h4m-4 5a2 2 0 11-4 0 2 2 0 014 0zm12 0a2 2 0 11-4 0 2 2 0 014 0z"/></svg>                        </span>
+                        <span class="text-xs font-bold leading-tight text-red-700 group-hover:text-white">UGD 24 Jam</span>
+                    </a>
+
+                    <a href="kontak.html#pengaduan" class="col-span-2 sm:col-span-1 group flex flex-col items-center justify-center text-center p-3 rounded-2xl bg-pkm-soft hover:bg-pkm-primary hover:text-white border border-emerald-100 transition">
+                        <span class="w-10 h-10 rounded-xl bg-white text-pkm-primary shadow-sm flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                        </span>
+                        <span class="text-xs font-bold leading-tight">Pengaduan & IKM</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. PROFIL SINGKAT & JAM PELAYANAN -->
+<section class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Foto Gedung -->
+            <div class="lg:col-span-6 relative">
+                <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-pkm-mint">
+                    <img src="assets/images/gedung-puskesmas.jpg" alt="Halaman Depan UPTD Puskesmas Sukaraja" class="w-full h-72 sm:h-96 object-cover">
+                </div>
+                <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 left-6 bg-white rounded-2xl shadow-lg border border-emerald-100 px-5 py-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-pkm-mint text-pkm-primary flex items-center justify-center font-extrabold text-lg">
+                        89.45                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-pkm-deep">Indeks Kepuasan Masyarakat</p>
+                        <p class="text-[11px] text-gray-500">Kategori: <strong class="text-pkm-primary">Sangat Baik</strong> (Semester II 2026)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deskripsi & Jam Buka -->
+            <div class="lg:col-span-6 space-y-5">
+                <span class="inline-block text-xs font-bold text-pkm-primary bg-pkm-mint px-3.5 py-1.5 rounded-full">Tentang Kami</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-pkm-slate leading-tight">
+                    Fasilitas Kesehatan Tingkat Pertama di Kecamatan Buay Madang
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                    <strong>UPTD Puskesmas Sukaraja</strong> hadir sebagai pusat pelayanan kesehatan masyarakat yang mengutamakan upaya promotif, preventif, kuratif, dan rehabilitatif berbasis <strong>Integrasi Layanan Primer (ILP)</strong> bagi seluruh warga Desa Sukaraja dan wilayah kerja Kecamatan Buay Madang, Kabupaten OKU Timur.
+                </p>
+
+                <!-- Box Jam Layanan -->
+                <div class="bg-pkm-soft border border-emerald-100 rounded-2xl p-5 space-y-2.5">
+                    <h3 class="text-sm font-extrabold text-pkm-deep flex items-center gap-2">
+                        <svg class="w-4 h-4 text-pkm-primary" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Jam Pelayanan Puskesmas
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-gray-700">
+                        <div class="bg-white rounded-xl px-3.5 py-2.5 border border-emerald-100/70">Senin – Kamis: 07.30 – 14.00 WIB</div>
+                        <div class="bg-white rounded-xl px-3.5 py-2.5 border border-emerald-100/70">Jumat: 07.30 – 11.30 WIB</div>
+                        <div class="bg-white rounded-xl px-3.5 py-2.5 border border-emerald-100/70">Sabtu: 07.30 – 13.00 WIB</div>
+                        <div class="bg-red-50 text-red-700 font-bold rounded-xl px-3.5 py-2.5 border border-red-100">UGD &amp; Persalinan: Buka 24 Jam Setiap Hari</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 pt-1">
+                    <a href="profil.html" class="inline-flex items-center gap-2 bg-pkm-primary hover:bg-pkm-deep text-white font-bold text-sm px-6 py-3 rounded-full shadow-sm transition">
+                        <span>Selengkapnya Tentang Kami</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </a>
+                    <a href="https://maps.google.com/?q=UPTD+Puskesmas+Sukaraja+Buay+Madang+OKU+Timur" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-bold text-pkm-primary hover:text-pkm-deep transition">
+                        <span>Kunjungi Lokasi (Maps)</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. LAYANAN PUSKESMAS / KLASTER ILP (Latar Soft Mint Cream #EAF6E4) -->
+<section class="py-14 sm:py-20 bg-pkm-mint/70 border-y border-emerald-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+                <span class="inline-block text-xs font-bold text-pkm-primary bg-white px-3.5 py-1.5 rounded-full shadow-sm">Layanan Kesehatan</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-pkm-slate mt-3">Poli & Klaster Layanan Kami</h2>
+                <p class="text-sm text-gray-600 mt-1">Pelayanan terpadu seluruh siklus kehidupan dari bayi, ibu hamil, dewasa, hingga lansia.</p>
+            </div>
+            <a href="layanan.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-pkm-primary hover:text-pkm-deep shrink-0">
+                <span>Lihat Semua Layanan</span>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div class="bg-white rounded-2xl p-6 border border-red-200 ring-1 ring-red-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16V8a2 2 0 012-2h9v10m-11 0h2m12 0h2a1 1 0 001-1v-3.5a2 2 0 00-.59-1.41l-2.5-2.5A2 2 0 0016.5 7H14m-5 2v4m-2-2h4m-4 5a2 2 0 11-4 0 2 2 0 014 0zm12 0a2 2 0 11-4 0 2 2 0 014 0z"/></svg>                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-100 text-red-700">
+                        Lintas Klaster                    </span>
+                </div>
+                <h3 class="text-base font-extrabold text-pkm-slate mb-2">UGD 24 Jam &amp; Tindakan</h3>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed flex-1">Penanganan kegawatdaruratan medis, kecelakaan ringan, observasi, dan rujukan cepat dengan ambulans siaga 24 jam.</p>
+                <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                    <span class="font-semibold text-red-600">Buka 24 Jam (Setiap Hari)</span>
+                </div>
+            </div>
+                        <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-pkm-mint text-pkm-primary flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 6.5v4a5.5 5.5 0 0011 0v-4M7 3v3.5M13 3v3.5M10 16v2a3 3 0 006 0v-2m0 0a2 2 0 104 0 2 2 0 00-4 0z"/></svg>                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-pkm-soft text-pkm-deep">
+                        Klaster 3 - Dewasa &amp; Lansia                    </span>
+                </div>
+                <h3 class="text-base font-extrabold text-pkm-slate mb-2">Poli Umum (Dewasa)</h3>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed flex-1">Pemeriksaan kesehatan umum, pengobatan penyakit akut maupun kronis, surat keterangan sehat, dan konsultasi dokter.</p>
+                <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                    <span class="font-semibold text-pkm-primary">Senin – Sabtu, 07.30 – 13.00 WIB</span>
+                </div>
+            </div>
+                        <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-pkm-mint text-pkm-primary flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-pkm-soft text-pkm-deep">
+                        Klaster 2 - Ibu &amp; Anak                    </span>
+                </div>
+                <h3 class="text-base font-extrabold text-pkm-slate mb-2">Poli KIA, KB &amp; Persalinan</h3>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed flex-1">Pemeriksaan kehamilan (ANC terpadu), pelayanan KB, nifas, konseling gizi ibu hamil, dan persalinan normal 24 jam.</p>
+                <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                    <span class="font-semibold text-pkm-primary">Poli: Senin – Sabtu | Persalinan: 24 Jam</span>
+                </div>
+            </div>
+                        <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-pkm-mint text-pkm-primary flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 005 0M12 3c-1.5 1.5-1.5 3 0 4"/></svg>                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-pkm-soft text-pkm-deep">
+                        Klaster 2 - Ibu &amp; Anak                    </span>
+                </div>
+                <h3 class="text-base font-extrabold text-pkm-slate mb-2">Poli Anak &amp; MTBS</h3>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed flex-1">Manajemen Terpadu Balita Sakit (MTBS), pemantauan tumbuh kembang anak, konseling menyusui, dan imunisasi dasar lengkap.</p>
+                <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                    <span class="font-semibold text-pkm-primary">Senin – Sabtu, 07.30 – 13.00 WIB</span>
+                </div>
+            </div>
+                        <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-pkm-mint text-pkm-primary flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4c-2 0-3.5 2-3.5 5 0 3 1.5 5 2 8 .4 2.2 1.2 3 2 3s1.5-1.5 2.5-4c.5-1.2 1.5-1.2 2 0 1 2.5 1.7 4 2.5 4s1.6-.8 2-3c.5-3 2-5 2-8 0-3-1.5-5-3.5-5-1.5 0-2.8.8-3.5 1.5C10.8 4.8 8.5 4 7 4z"/></svg>                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-pkm-soft text-pkm-deep">
+                        Lintas Klaster                    </span>
+                </div>
+                <h3 class="text-base font-extrabold text-pkm-slate mb-2">Poli Gigi &amp; Mulut</h3>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed flex-1">Pemeriksaan kesehatan gigi, penambalan, pencabutan gigi sulung/permanen, pembersihan karang gigi, dan edukasi kesehatan mulut.</p>
+                <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                    <span class="font-semibold text-pkm-primary">Senin – Sabtu, 08.00 – 12.30 WIB</span>
+                </div>
+            </div>
+                        <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-pkm-mint text-pkm-primary flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-pkm-soft text-pkm-deep">
+                        Klaster 3 - Dewasa &amp; Lansia                    </span>
+                </div>
+                <h3 class="text-base font-extrabold text-pkm-slate mb-2">Poli Lansia &amp; Prolanis</h3>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed flex-1">Pelayanan prioritas warga usia lanjut (≥60 tahun), skrining hipertensi &amp; diabetes melitus, serta senam dan edukasi Prolanis.</p>
+                <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                    <span class="font-semibold text-pkm-primary">Senin – Sabtu, 07.30 – 12.30 WIB</span>
+                </div>
+            </div>
+                        <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-pkm-mint text-pkm-primary flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5.172a2 2 0 01-.586 1.414l-4.243 4.243A3 3 0 007.293 19h9.414a3 3 0 002.122-5.171l-4.243-4.243A2 2 0 0114 8.172V3"/></svg>                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-pkm-soft text-pkm-deep">
+                        Lintas Klaster                    </span>
+                </div>
+                <h3 class="text-base font-extrabold text-pkm-slate mb-2">Laboratorium Klinik</h3>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed flex-1">Pemeriksaan darah rutin, gula darah, kolesterol, asam urat, tes kehamilan, urin rutin, serta pemeriksaan dahak BTA/TBC.</p>
+                <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                    <span class="font-semibold text-pkm-primary">Senin – Sabtu, 07.30 – 13.00 WIB</span>
+                </div>
+            </div>
+                        <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-pkm-mint text-pkm-primary flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 20.5l10-10a4.95 4.95 0 10-7-7l-10 10a4.95 4.95 0 107 7zm-2-9l5 5"/></svg>                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-pkm-soft text-pkm-deep">
+                        Lintas Klaster                    </span>
+                </div>
+                <h3 class="text-base font-extrabold text-pkm-slate mb-2">Farmasi &amp; Konseling Obat</h3>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed flex-1">Pelayanan resep obat generik bermutu, pemberian informasi aturan pakai obat, dan edukasi kepatuhan minum obat.</p>
+                <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                    <span class="font-semibold text-pkm-primary">Senin – Sabtu &amp; 24 Jam (UGD)</span>
+                </div>
+            </div>
+                    </div>
+    </div>
+</section>
+
+<!-- 4. BAND PROGRAM UNGGULAN (Gradasi Hijau Gedung, pengganti Band Griya Puspa) -->
+<section class="py-14 sm:py-20 bg-gradient-to-br from-pkm-primary via-[#196D43] to-pkm-deep text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-4">
+                <span class="inline-block text-xs font-bold bg-white/15 border border-white/25 px-3.5 py-1.5 rounded-full">Program Unggulan</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">Inovasi Layanan Dekat dengan Warga</h2>
+                <p class="text-sm sm:text-base text-emerald-100 leading-relaxed">
+                    Selain pelayanan di dalam gedung, UPTD Puskesmas Sukaraja aktif menjangkau desa-desa di Kecamatan Buay Madang melalui program kesehatan masyarakat terpadu.
+                </p>
+                <div class="pt-2">
+                    <a href="pendaftaran.html" class="inline-flex items-center gap-2 bg-white text-pkm-deep hover:bg-pkm-mint font-extrabold text-sm px-6 py-3 rounded-full shadow transition">
+                        <span>Cara Mengakses Layanan</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="glass-card rounded-2xl p-5 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center font-extrabold text-emerald-200">01</div>
+                    <h3 class="font-extrabold text-base">Cek Kesehatan Gratis (CKG)</h3>
+                    <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">Skrining kesehatan gratis bagi masyarakat yang berulang tahun untuk deteksi dini penyakit tidak menular.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center font-extrabold text-emerald-200">02</div>
+                    <h3 class="font-extrabold text-base">Posyandu ILP Desa</h3>
+                    <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">Pelayanan siklus hidup di tingkat desa: pemantauan balita, pencegahan stunting, ibu hamil, remaja, dan lansia.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center font-extrabold text-emerald-200">03</div>
+                    <h3 class="font-extrabold text-base">Klub Prolanis & Lansia</h3>
+                    <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">Senam rutin, pemantauan tekanan darah & gula darah, serta edukasi gizi bagi penderita hipertensi & diabetes.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center font-extrabold text-emerald-200">04</div>
+                    <h3 class="font-extrabold text-base">UGD & Ambulans Siaga 24 Jam</h3>
+                    <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">Respon cepat kegawatdaruratan medis, persalinan normal, dan rujukan terkoordinasi ke RS rujukan OKU Timur.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. TIM MEDIS & JADWAL DOKTER (PREVIEW) -->
+<section class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+                <span class="inline-block text-xs font-bold text-pkm-primary bg-pkm-mint px-3.5 py-1.5 rounded-full">Tenaga Kesehatan</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-pkm-slate mt-3">Jadwal Dokter & Tim Medis</h2>
+            </div>
+            <a href="jadwal.html" class="text-sm font-bold text-pkm-primary hover:text-pkm-deep">Lihat Semua Jadwal</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                <div class="bg-gradient-to-br from-pkm-mint to-emerald-50 p-6 flex items-center justify-center">
+                                            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-pkm-primary to-pkm-deep text-white border-4 border-white shadow flex items-center justify-center text-2xl font-extrabold">
+                            RI                        </div>
+                                    </div>
+                <div class="p-5 flex-1 flex flex-col text-center">
+                    <span class="inline-block mx-auto text-[11px] font-bold bg-pkm-mint text-pkm-deep px-3 py-0.5 rounded-full mb-2">Dokter Umum</span>
+                    <h3 class="font-extrabold text-base text-pkm-slate">dr. Rina Oktaviani</h3>
+                    <p class="text-xs font-semibold text-pkm-primary mt-1">Poli Umum &amp; UGD</p>
+                    <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-gray-600 space-y-1">
+                        <p class="font-semibold text-gray-800">Senin – Sabtu</p>
+                        <p>08.00 – 13.00 WIB</p>
+                    </div>
+                </div>
+            </div>
+                        <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                <div class="bg-gradient-to-br from-pkm-mint to-emerald-50 p-6 flex items-center justify-center">
+                                            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-pkm-primary to-pkm-deep text-white border-4 border-white shadow flex items-center justify-center text-2xl font-extrabold">
+                            BU                        </div>
+                                    </div>
+                <div class="p-5 flex-1 flex flex-col text-center">
+                    <span class="inline-block mx-auto text-[11px] font-bold bg-pkm-mint text-pkm-deep px-3 py-0.5 rounded-full mb-2">Dokter Umum</span>
+                    <h3 class="font-extrabold text-base text-pkm-slate">dr. Budi Santoso</h3>
+                    <p class="text-xs font-semibold text-pkm-primary mt-1">Poli Umum &amp; Lansia</p>
+                    <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-gray-600 space-y-1">
+                        <p class="font-semibold text-gray-800">Senin – Jumat</p>
+                        <p>08.00 – 14.00 WIB</p>
+                    </div>
+                </div>
+            </div>
+                        <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                <div class="bg-gradient-to-br from-pkm-mint to-emerald-50 p-6 flex items-center justify-center">
+                                            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-pkm-primary to-pkm-deep text-white border-4 border-white shadow flex items-center justify-center text-2xl font-extrabold">
+                            SI                        </div>
+                                    </div>
+                <div class="p-5 flex-1 flex flex-col text-center">
+                    <span class="inline-block mx-auto text-[11px] font-bold bg-pkm-mint text-pkm-deep px-3 py-0.5 rounded-full mb-2">Dokter Gigi</span>
+                    <h3 class="font-extrabold text-base text-pkm-slate">drg. Siti Rahmawati</h3>
+                    <p class="text-xs font-semibold text-pkm-primary mt-1">Poli Gigi &amp; Mulut</p>
+                    <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-gray-600 space-y-1">
+                        <p class="font-semibold text-gray-800">Senin – Sabtu</p>
+                        <p>08.00 – 12.30 WIB</p>
+                    </div>
+                </div>
+            </div>
+                        <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                <div class="bg-gradient-to-br from-pkm-mint to-emerald-50 p-6 flex items-center justify-center">
+                                            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-pkm-primary to-pkm-deep text-white border-4 border-white shadow flex items-center justify-center text-2xl font-extrabold">
+                            DE                        </div>
+                                    </div>
+                <div class="p-5 flex-1 flex flex-col text-center">
+                    <span class="inline-block mx-auto text-[11px] font-bold bg-pkm-mint text-pkm-deep px-3 py-0.5 rounded-full mb-2">Bidan Koordinator</span>
+                    <h3 class="font-extrabold text-base text-pkm-slate">Bd. Dewi Kartika, S.Tr.Keb</h3>
+                    <p class="text-xs font-semibold text-pkm-primary mt-1">Poli KIA, KB &amp; Persalinan</p>
+                    <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-gray-600 space-y-1">
+                        <p class="font-semibold text-gray-800">Senin – Sabtu</p>
+                        <p>07.30 – 13.30 WIB</p>
+                    </div>
+                </div>
+            </div>
+                    </div>
+    </div>
+</section>
+
+<!-- 6. INFORMASI TERKINI (BERITA, PENGUMUMAN & EDUKASI dengan Tab Filter ala RS Persahabatan) -->
+<section class="py-14 sm:py-20 bg-pkm-soft border-t border-emerald-100" x-data="{ tab: 'Semua' }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="inline-block text-xs font-bold text-pkm-primary bg-white px-3.5 py-1.5 rounded-full border border-emerald-100">Informasi Terkini</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-pkm-slate mt-3">Berita, Pengumuman & Edukasi</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                                <button @click="tab = 'Semua'"
+                        :class="tab === 'Semua' ? 'bg-pkm-primary text-white shadow-sm' : 'bg-white text-gray-600 hover:bg-pkm-mint'"
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-emerald-100 transition">
+                    Semua                </button>
+                                <button @click="tab = 'Berita'"
+                        :class="tab === 'Berita' ? 'bg-pkm-primary text-white shadow-sm' : 'bg-white text-gray-600 hover:bg-pkm-mint'"
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-emerald-100 transition">
+                    Berita                </button>
+                                <button @click="tab = 'Pengumuman'"
+                        :class="tab === 'Pengumuman' ? 'bg-pkm-primary text-white shadow-sm' : 'bg-white text-gray-600 hover:bg-pkm-mint'"
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-emerald-100 transition">
+                    Pengumuman                </button>
+                                <button @click="tab = 'Edukasi'"
+                        :class="tab === 'Edukasi' ? 'bg-pkm-primary text-white shadow-sm' : 'bg-white text-gray-600 hover:bg-pkm-mint'"
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-emerald-100 transition">
+                    Edukasi                </button>
+                                <a href="berita.html" class="ml-1 text-xs sm:text-sm font-bold text-pkm-primary hover:text-pkm-deep px-2">Lihat Semua</a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <article x-show="tab === 'Semua' || tab === 'Berita'"
+                     x-transition
+                     class="bg-white rounded-3xl overflow-hidden border border-emerald-100 shadow-sm hover:shadow-xl transition flex flex-col group">
+                <a href="berita-posyandu-ilp-desa-sukaraja.html" class="relative h-48 overflow-hidden bg-pkm-mint block">
+                    <img src="assets/images/gedung-puskesmas.jpg" alt="UPTD Puskesmas Sukaraja Gelar Posyandu Integrasi Layanan Primer (ILP) di Desa Sukaraja" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-3.5 left-3.5 text-[11px] font-extrabold px-3 py-1 rounded-full border bg-emerald-100 text-emerald-800 border-emerald-200">
+                        Berita                    </span>
+                </a>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="text-xs text-gray-400 font-medium mb-2">
+                        18 November 2026 · Humas Puskesmas Sukaraja                    </div>
+                    <h3 class="font-extrabold text-base text-pkm-slate group-hover:text-pkm-primary transition line-clamp-2 mb-2">
+                        <a href="berita-posyandu-ilp-desa-sukaraja.html">UPTD Puskesmas Sukaraja Gelar Posyandu Integrasi Layanan Primer (ILP) di Desa Sukaraja</a>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-600 line-clamp-3 leading-relaxed flex-1">
+                        Tim kesehatan UPTD Puskesmas Sukaraja bersama kader desa melaksanakan pelayanan kesehatan siklus hidup mulai dari balita, remaja, ibu hamil hingga lansia.                    </p>
+                    <a href="berita-posyandu-ilp-desa-sukaraja.html" class="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-pkm-primary hover:text-pkm-deep">
+                        <span>Baca Selengkapnya</span>
+                    </a>
+                </div>
+            </article>
+                        <article x-show="tab === 'Semua' || tab === 'Pengumuman'"
+                     x-transition
+                     class="bg-white rounded-3xl overflow-hidden border border-emerald-100 shadow-sm hover:shadow-xl transition flex flex-col group">
+                <a href="berita-jadwal-imunisasi-rutin-dan-ckg.html" class="relative h-48 overflow-hidden bg-pkm-mint block">
+                    <img src="assets/images/gedung-puskesmas.jpg" alt="Jadwal Pelayanan Imunisasi Rutin &amp; Cek Kesehatan Gratis Bulan Ini" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-3.5 left-3.5 text-[11px] font-extrabold px-3 py-1 rounded-full border bg-amber-100 text-amber-800 border-amber-200">
+                        Pengumuman                    </span>
+                </a>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="text-xs text-gray-400 font-medium mb-2">
+                        15 November 2026 · Tim Informasi &amp; Pendaftaran                    </div>
+                    <h3 class="font-extrabold text-base text-pkm-slate group-hover:text-pkm-primary transition line-clamp-2 mb-2">
+                        <a href="berita-jadwal-imunisasi-rutin-dan-ckg.html">Jadwal Pelayanan Imunisasi Rutin &amp; Cek Kesehatan Gratis Bulan Ini</a>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-600 line-clamp-3 leading-relaxed flex-1">
+                        Informasi jadwal layanan imunisasi bayi/balita serta alur pendaftaran Program Cek Kesehatan Gratis (CKG) bagi masyarakat Kecamatan Buay Madang.                    </p>
+                    <a href="berita-jadwal-imunisasi-rutin-dan-ckg.html" class="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-pkm-primary hover:text-pkm-deep">
+                        <span>Baca Selengkapnya</span>
+                    </a>
+                </div>
+            </article>
+                        <article x-show="tab === 'Semua' || tab === 'Edukasi'"
+                     x-transition
+                     class="bg-white rounded-3xl overflow-hidden border border-emerald-100 shadow-sm hover:shadow-xl transition flex flex-col group">
+                <a href="berita-kenali-gejala-dbd-dan-3m-plus.html" class="relative h-48 overflow-hidden bg-pkm-mint block">
+                    <img src="assets/images/gedung-puskesmas.jpg" alt="Kenali Gejala Awal Demam Berdarah (DBD) dan Terapkan 3M Plus di Lingkungan Rumah" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-3.5 left-3.5 text-[11px] font-extrabold px-3 py-1 rounded-full border bg-sky-100 text-sky-800 border-sky-200">
+                        Edukasi                    </span>
+                </a>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="text-xs text-gray-400 font-medium mb-2">
+                        11 November 2026 · Promosi Kesehatan (Promkes)                    </div>
+                    <h3 class="font-extrabold text-base text-pkm-slate group-hover:text-pkm-primary transition line-clamp-2 mb-2">
+                        <a href="berita-kenali-gejala-dbd-dan-3m-plus.html">Kenali Gejala Awal Demam Berdarah (DBD) dan Terapkan 3M Plus di Lingkungan Rumah</a>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-600 line-clamp-3 leading-relaxed flex-1">
+                        Memasuki musim penghujan, masyarakat diimbau mewaspadai nyamuk Aedes aegypti dengan rutin menguras penampungan air dan segera memeriksakan demam tinggi.                    </p>
+                    <a href="berita-kenali-gejala-dbd-dan-3m-plus.html" class="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-pkm-primary hover:text-pkm-deep">
+                        <span>Baca Selengkapnya</span>
+                    </a>
+                </div>
+            </article>
+                        <article x-show="tab === 'Semua' || tab === 'Berita'"
+                     x-transition
+                     class="bg-white rounded-3xl overflow-hidden border border-emerald-100 shadow-sm hover:shadow-xl transition flex flex-col group">
+                <a href="berita-senam-prolanis-dan-skrining-lansia.html" class="relative h-48 overflow-hidden bg-pkm-mint block">
+                    <img src="assets/images/gedung-puskesmas.jpg" alt="Senam Prolanis dan Skrining Hipertensi &amp; Diabetes Bersama Warga Lansia" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-3.5 left-3.5 text-[11px] font-extrabold px-3 py-1 rounded-full border bg-emerald-100 text-emerald-800 border-emerald-200">
+                        Berita                    </span>
+                </a>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="text-xs text-gray-400 font-medium mb-2">
+                        06 November 2026 · Humas Puskesmas Sukaraja                    </div>
+                    <h3 class="font-extrabold text-base text-pkm-slate group-hover:text-pkm-primary transition line-clamp-2 mb-2">
+                        <a href="berita-senam-prolanis-dan-skrining-lansia.html">Senam Prolanis dan Skrining Hipertensi &amp; Diabetes Bersama Warga Lansia</a>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-600 line-clamp-3 leading-relaxed flex-1">
+                        Puluhan peserta Prolanis mengikuti senam kebugaran pagi di halaman UPTD Puskesmas Sukaraja dilanjutkan pemeriksaan tekanan darah dan edukasi pola makan.                    </p>
+                    <a href="berita-senam-prolanis-dan-skrining-lansia.html" class="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-pkm-primary hover:text-pkm-deep">
+                        <span>Baca Selengkapnya</span>
+                    </a>
+                </div>
+            </article>
+                    </div>
+    </div>
+</section>
+
+<!-- 7. STRIP LAYANAN PENGADUAN & SURVEI (3 Kartu ala RS Persahabatan) -->
+<section class="py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <a href="kontak.html#survei" class="group bg-white border border-emerald-100 hover:border-pkm-primary rounded-2xl p-6 shadow-sm hover:shadow-md transition flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-pkm-mint text-pkm-primary flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-base text-pkm-slate group-hover:text-pkm-primary transition">Survei Kepuasan (IKM)</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Bantu kami meningkatkan mutu pelayanan Puskesmas Sukaraja.</p>
+                </div>
+            </a>
+
+            <a href="kontak.html#pengaduan" class="group bg-white border border-emerald-100 hover:border-pkm-primary rounded-2xl p-6 shadow-sm hover:shadow-md transition flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-base text-pkm-slate group-hover:text-pkm-primary transition">Pengaduan & Saran</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Sampaikan keluhan atau masukan langsung ke manajemen kami.</p>
+                </div>
+            </a>
+
+            <a href="https://www.lapor.go.id/" target="_blank" rel="noopener" class="group bg-white border border-emerald-100 hover:border-pkm-primary rounded-2xl p-6 shadow-sm hover:shadow-md transition flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-base text-pkm-slate group-hover:text-pkm-primary transition">SP4N-LAPOR!</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Layanan Aspirasi dan Pengaduan Online Rakyat Nasional.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Footer (Deep Forest Green ala RS Persahabatan) -->
+    <footer class="bg-gradient-to-br from-pkm-deep via-[#124F31] to-[#0D3B24] text-emerald-50 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+
+                <!-- Kolom 1: Identitas -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img src="assets/images/logo-puskesmas.png" alt="Logo UPTD Puskesmas Sukaraja" class="w-12 h-12 shrink-0 object-contain bg-white rounded-xl p-1 shadow-sm">                        <div>
+                            <h3 class="text-lg font-extrabold text-white">UPTD Puskesmas Sukaraja</h3>
+                            <p class="text-xs text-emerald-200">Dinas Kesehatan Kabupaten OKU Timur</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-emerald-100/90 leading-relaxed">
+                        Jln. Raya Desa Sukaraja, Kec. Buay Madang, Kab. OKU Timur, Sumatera Selatan                    </p>
+                    <div class="inline-flex items-center gap-2 bg-red-600/90 text-white text-xs font-bold px-3.5 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-white ugd-dot"></span>
+                        <span>UGD & Persalinan Buka 24 Jam</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 pt-2">
+                        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-pkm-leaf flex items-center justify-center transition">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-pkm-leaf flex items-center justify-center transition">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/10 hover:bg-pkm-leaf flex items-center justify-center transition">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Tautan Cepat -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-emerald-300 mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2.5 text-sm text-emerald-100/90">
+                        <li><a href="profil.html" class="hover:text-white transition">Profil & Visi Misi</a></li>
+                        <li><a href="layanan.html" class="hover:text-white transition">Layanan & Klaster ILP</a></li>
+                        <li><a href="jadwal.html" class="hover:text-white transition">Jadwal Dokter & Nakes</a></li>
+                        <li><a href="berita.html" class="hover:text-white transition">Berita & Pengumuman</a></li>
+                        <li><a href="pendaftaran.html" class="hover:text-white transition">Panduan Pendaftaran</a></li>
+                        <li><a href="kontak.html" class="hover:text-white transition">Pengaduan & Kontak</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Kontak -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-emerald-300 mb-4">Hubungi Kami</h4>
+                    <div class="text-sm space-y-2 text-emerald-100/90">
+                        <p><span class="text-emerald-300 font-semibold">Telepon:</span> (0735) 481-000</p>
+                        <p><span class="text-emerald-300 font-semibold">Email:</span> puskesmassukaraja.okut@gmail.com</p>
+                        <p><span class="text-emerald-300 font-semibold">Darurat Medis:</span> UGD 24 Jam / PSC 119</p>
+                    </div>
+                    <div class="pt-2 text-xs text-emerald-200/90 space-y-1">
+                        <p>Senin – Kamis: 07.30 – 14.00 WIB</p>
+                        <p>Jumat: 07.30 – 11.30 WIB</p>
+                        <p>Sabtu: 07.30 – 13.00 WIB</p>
+                    </div>
+                </div>
+
+                <!-- Kolom 4: Kartu IKM & Statistik Pengunjung (Glassmorphism ala RS Persahabatan) -->
+                <div class="lg:col-span-3 space-y-3">
+                    <div class="glass-card rounded-2xl p-4">
+                        <div class="flex items-center justify-between text-xs text-emerald-200 mb-1">
+                            <span>Survei Kepuasan Masyarakat</span>
+                            <span>Semester II 2026</span>
+                        </div>
+                        <div class="flex items-end justify-between">
+                            <span class="text-3xl font-extrabold text-white">89.45</span>
+                            <span class="text-xs font-bold bg-pkm-leaf text-white px-2.5 py-1 rounded-full">Sangat Baik</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="glass-card rounded-2xl p-3">
+                            <span class="block text-[11px] text-emerald-200">Kunjungan Hari Ini</span>
+                            <span class="block text-lg font-extrabold text-white mt-0.5">2</span>
+                        </div>
+                        <div class="glass-card rounded-2xl p-3">
+                            <span class="block text-[11px] text-emerald-200">Total Pengunjung</span>
+                            <span class="block text-lg font-extrabold text-white mt-0.5">12.487</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/15 mt-10 pt-6 pb-14 sm:pb-8 sm:pr-44 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-200/80">
+                <p>&copy; 2026 UPTD Puskesmas Sukaraja · Kec. Buay Madang, Kab. OKU Timur. All Rights Reserved.</p>
+                <div class="flex items-center gap-4">
+                    <a href="profil.html#maklumat" class="hover:text-white transition">Maklumat Pelayanan</a>
+                    <a href="admin-demo.html" class="hover:text-white transition">Login Admin</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons (Multi-Contact WhatsApp + Back to Top ala RS Persahabatan) -->
+    <div x-data="{ chatOpen: false, showTop: false }"
+         @scroll.window="showTop = (window.scrollY > 360)"
+         class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+
+        <!-- Back to Top -->
+        <button x-show="showTop" x-cloak x-transition
+                @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
+                aria-label="Kembali ke atas"
+                class="w-11 h-11 rounded-full bg-pkm-deep hover:bg-pkm-primary text-white shadow-lg flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+        </button>
+
+        <!-- Popup Kartu Kontak WA -->
+        <div x-show="chatOpen" x-cloak x-transition
+             @click.outside="chatOpen = false"
+             class="w-72 bg-white rounded-2xl shadow-2xl border border-emerald-100 overflow-hidden mb-1">
+            <div class="bg-gradient-to-r from-pkm-deep to-pkm-primary text-white px-4 py-3.5">
+                <p class="font-bold text-sm">Hubungi Puskesmas Sukaraja</p>
+                <p class="text-xs text-emerald-100">Pilih layanan WhatsApp yang dibutuhkan</p>
+            </div>
+            <div class="p-3 space-y-2">
+                <a href="https://wa.me/6281278901234?text=Halo%20UPTD%20Puskesmas%20Sukaraja%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20dan%20pendaftaran." target="_blank" rel="noopener"
+                   class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-pkm-mint transition">
+                    <span class="w-9 h-9 rounded-full bg-emerald-100 text-pkm-primary flex items-center justify-center shrink-0 font-bold text-sm">WA</span>
+                    <div>
+                        <p class="text-sm font-bold text-gray-800">Informasi & Pendaftaran</p>
+                        <p class="text-xs text-gray-500">Jadwal poli, BPJS, surat sehat</p>
+                    </div>
+                </a>
+                <a href="https://wa.me/6281278905678?text=DARURAT%20-%20Halo%20UGD%2024%20Jam%20UPTD%20Puskesmas%20Sukaraja" target="_blank" rel="noopener"
+                   class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-red-50 transition">
+                    <span class="w-9 h-9 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0 font-bold text-xs">UGD</span>
+                    <div>
+                        <p class="text-sm font-bold text-red-700">UGD & Persalinan 24 Jam</p>
+                        <p class="text-xs text-gray-500">Kegawatdaruratan & ambulans</p>
+                    </div>
+                </a>
+                <a href="kontak.html#pengaduan"
+                   class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-pkm-mint transition">
+                    <span class="w-9 h-9 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 font-bold text-xs">IKM</span>
+                    <div>
+                        <p class="text-sm font-bold text-gray-800">Pengaduan & Saran</p>
+                        <p class="text-xs text-gray-500">Kirim masukan layanan</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Tombol WA Utama -->
+        <button @click="chatOpen = !chatOpen"
+                type="button"
+                class="inline-flex items-center gap-2 bg-gradient-to-r from-pkm-primary to-pkm-leaf hover:from-pkm-deep hover:to-pkm-primary text-white font-bold text-sm px-4 py-3 rounded-full shadow-xl transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391a9.93 9.93 0 004.75 1.219c5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.484-5.297-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.641.891 2.188.969 2.344.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.313.828 1.375 1.781 2.219 1.234 1.094 2.266 1.438 2.578 1.594.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/></svg>
+            <span class="hidden sm:inline">Hubungi Kami</span>
+        </button>
+    </div>
+
+</body>
+</html>

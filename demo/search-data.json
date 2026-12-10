@@ -1,0 +1,128 @@
+{
+    "posts": [
+        {
+            "id": "1",
+            "title": "UPTD Puskesmas Sukaraja Gelar Posyandu Integrasi Layanan Primer (ILP) di Desa Sukaraja",
+            "slug": "posyandu-ilp-desa-sukaraja",
+            "category": "Berita"
+        },
+        {
+            "id": "2",
+            "title": "Jadwal Pelayanan Imunisasi Rutin & Cek Kesehatan Gratis Bulan Ini",
+            "slug": "jadwal-imunisasi-rutin-dan-ckg",
+            "category": "Pengumuman"
+        },
+        {
+            "id": "3",
+            "title": "Kenali Gejala Awal Demam Berdarah (DBD) dan Terapkan 3M Plus di Lingkungan Rumah",
+            "slug": "kenali-gejala-dbd-dan-3m-plus",
+            "category": "Edukasi"
+        },
+        {
+            "id": "4",
+            "title": "Senam Prolanis dan Skrining Hipertensi & Diabetes Bersama Warga Lansia",
+            "slug": "senam-prolanis-dan-skrining-lansia",
+            "category": "Berita"
+        }
+    ],
+    "services": [
+        {
+            "id": "1",
+            "name": "UGD 24 Jam & Tindakan",
+            "cluster": "Lintas Klaster",
+            "schedule": "Buka 24 Jam (Setiap Hari)"
+        },
+        {
+            "id": "2",
+            "name": "Poli Umum (Dewasa)",
+            "cluster": "Klaster 3 - Dewasa & Lansia",
+            "schedule": "Senin – Sabtu, 07.30 – 13.00 WIB"
+        },
+        {
+            "id": "3",
+            "name": "Poli KIA, KB & Persalinan",
+            "cluster": "Klaster 2 - Ibu & Anak",
+            "schedule": "Poli: Senin – Sabtu | Persalinan: 24 Jam"
+        },
+        {
+            "id": "4",
+            "name": "Poli Anak & MTBS",
+            "cluster": "Klaster 2 - Ibu & Anak",
+            "schedule": "Senin – Sabtu, 07.30 – 13.00 WIB"
+        },
+        {
+            "id": "5",
+            "name": "Poli Gigi & Mulut",
+            "cluster": "Lintas Klaster",
+            "schedule": "Senin – Sabtu, 08.00 – 12.30 WIB"
+        },
+        {
+            "id": "6",
+            "name": "Poli Lansia & Prolanis",
+            "cluster": "Klaster 3 - Dewasa & Lansia",
+            "schedule": "Senin – Sabtu, 07.30 – 12.30 WIB"
+        },
+        {
+            "id": "7",
+            "name": "Laboratorium Klinik",
+            "cluster": "Lintas Klaster",
+            "schedule": "Senin – Sabtu, 07.30 – 13.00 WIB"
+        },
+        {
+            "id": "8",
+            "name": "Farmasi & Konseling Obat",
+            "cluster": "Lintas Klaster",
+            "schedule": "Senin – Sabtu & 24 Jam (UGD)"
+        }
+    ],
+    "doctors": [
+        {
+            "id": "1",
+            "name": "dr. Rina Oktaviani",
+            "role_title": "Dokter Umum",
+            "poli": "Poli Umum & UGD",
+            "schedule_days": "Senin – Sabtu",
+            "schedule_hours": "08.00 – 13.00 WIB"
+        },
+        {
+            "id": "2",
+            "name": "dr. Budi Santoso",
+            "role_title": "Dokter Umum",
+            "poli": "Poli Umum & Lansia",
+            "schedule_days": "Senin – Jumat",
+            "schedule_hours": "08.00 – 14.00 WIB"
+        },
+        {
+            "id": "3",
+            "name": "drg. Siti Rahmawati",
+            "role_title": "Dokter Gigi",
+            "poli": "Poli Gigi & Mulut",
+            "schedule_days": "Senin – Sabtu",
+            "schedule_hours": "08.00 – 12.30 WIB"
+        },
+        {
+            "id": "4",
+            "name": "Bd. Dewi Kartika, S.Tr.Keb",
+            "role_title": "Bidan Koordinator",
+            "poli": "Poli KIA, KB & Persalinan",
+            "schedule_days": "Senin – Sabtu",
+            "schedule_hours": "07.30 – 13.30 WIB"
+        },
+        {
+            "id": "5",
+            "name": "Ns. Hendra Wijaya, S.Kep",
+            "role_title": "Koordinator UGD",
+            "poli": "UGD 24 Jam",
+            "schedule_days": "Shift 24 Jam",
+            "schedule_hours": "Siaga 24 Jam"
+        },
+        {
+            "id": "6",
+            "name": "Apt. Lestari Putri, S.Farm",
+            "role_title": "Apoteker Penanggung Jawab",
+            "poli": "Instalasi Farmasi",
+            "schedule_days": "Senin – Sabtu",
+            "schedule_hours": "07.30 – 13.30 WIB"
+        }
+    ]
+}

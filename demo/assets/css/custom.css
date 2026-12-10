@@ -1,0 +1,124 @@
+/* Hallmark · v2.0.0 · built: the project · redesign: polish · genre: editorial */
+/* Palet Warna Rujukan Gedung UPTD Puskesmas Sukaraja */
+:root {
+  --pkm-primary: #1E7F4F;
+  --pkm-deep: #145C39;
+  --pkm-leaf: #34A867;
+  --pkm-mint: #EAF6E4;
+  --pkm-slate: #1F2937;
+  --pkm-prose-text: #374151;
+  --pkm-ugd: #DC2626;
+  --pkm-surface-elevated: #176942;
+  --pkm-surface-border: #2A8C5C;
+  --pkm-text-on-dark: #ECFDF5;
+  --pkm-focus-ring: #34A867;
+  --pkm-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--pkm-font-sans);
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--pkm-focus-ring);
+  outline-offset: 2px;
+}
+
+:where(a, button):active {
+  transform: translateY(1px);
+}
+
+/* Marquee Running Text */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Elevated Surface Card (solid lightness elevation, ringan di HP) */
+.glass-card {
+  background: var(--pkm-surface-elevated);
+  border: 1px solid var(--pkm-surface-border);
+  color: var(--pkm-text-on-dark);
+}
+
+/* Konten Artikel */
+.article-prose p {
+  margin-bottom: 1.1rem;
+  line-height: 1.85;
+  color: var(--pkm-prose-text);
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin: 0.75rem 0 1.25rem 1.5rem;
+  color: var(--pkm-prose-text);
+}
+
+.article-prose ul {
+  list-style-type: disc;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+}
+
+.article-prose li {
+  margin-bottom: 0.45rem;
+  line-height: 1.75;
+}
+
+.article-prose h2,
+.article-prose h3 {
+  font-weight: 700;
+  color: var(--pkm-deep);
+  text-wrap: balance;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Pulse UGD */
+@keyframes softPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.25); }
+}
+
+.ugd-dot {
+  animation: softPulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .ugd-dot {
+    animation: none;
+  }
+}
+
+[x-cloak] {
+  display: none !important;
+}
