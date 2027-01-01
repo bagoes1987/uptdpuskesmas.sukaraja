@@ -1,0 +1,122 @@
+/* Hallmark · v2.0.0 · built: V.2 (Pinterest MediLife reference) · genre: editorial */
+:root {
+  --med-navy: #0B2C5D;
+  --med-navy-dark: #071E42;
+  --med-blue: #1D63D8;
+  --med-blue-hover: #154EB0;
+  --med-ice: #F4F8FE;
+  --med-ice-strong: #E6F0FC;
+  --med-border: #E2ECF8;
+  --med-paper: #FAFBFD;
+  --med-ink: #0F2544;
+  --med-body: #475569;
+  --med-on-dark: #E2ECFA;
+  --med-ugd: #DC2626;
+  --med-hero-fade-start: #FFFFFF;
+  --med-hero-fade-mid: #FFFFFFE6;
+  --med-hero-fade-end: #FFFFFF00;
+  --med-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--med-font-sans);
+  color: var(--med-ink);
+  background: var(--med-paper);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--med-blue);
+  outline-offset: 2px;
+}
+
+:where(a, button):active {
+  transform: translateY(1px);
+}
+
+/* Signature MediLife Split-Fade Hero Overlay */
+.hero-fade-overlay {
+  background: linear-gradient(
+    90deg,
+    var(--med-hero-fade-start) 0%,
+    var(--med-hero-fade-start) 38%,
+    var(--med-hero-fade-mid) 54%,
+    var(--med-hero-fade-end) 80%
+  );
+}
+
+@media (max-width: 1023px) {
+  .hero-fade-overlay {
+    background: linear-gradient(
+      180deg,
+      var(--med-hero-fade-start) 0%,
+      var(--med-hero-fade-mid) 62%,
+      var(--med-hero-fade-end) 100%
+    );
+  }
+}
+
+/* Elevated Footer Stat Box (solid elevation, ringan di HP) */
+.footer-stat-box {
+  background: var(--med-navy-dark);
+  border: 1px solid var(--med-blue-hover);
+  color: var(--med-on-dark);
+}
+
+/* Konten Artikel */
+.article-prose p {
+  margin-bottom: 1.1rem;
+  line-height: 1.85;
+  color: var(--med-body);
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin: 0.75rem 0 1.25rem 1.5rem;
+  color: var(--med-body);
+}
+
+.article-prose ul {
+  list-style-type: disc;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+}
+
+.article-prose li {
+  margin-bottom: 0.45rem;
+  line-height: 1.75;
+}
+
+.article-prose h2,
+.article-prose h3 {
+  font-weight: 700;
+  color: var(--med-navy);
+  text-wrap: balance;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+[x-cloak] {
+  display: none !important;
+}

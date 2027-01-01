@@ -1,0 +1,9 @@
+﻿# Local SQLite database (production uses MySQL + database.sql)
+storage/*.sqlite
+.hallmark/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
