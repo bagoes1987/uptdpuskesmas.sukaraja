@@ -13,6 +13,14 @@ $mapsUrl = setting('maps_url', '#');
 $phone = setting('phone', '(0735) 481-000');
 $waInfo = formatPhoneWa(setting('whatsapp_info', '6281278901234'));
 $waUgd = formatPhoneWa(setting('whatsapp_ugd', '6281278905678'));
+$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$host = $_SERVER['HTTP_HOST'] ?? 'uptdpuskesmassukaraja.bgstech.my.id';
+$baseOrigin = $scheme . '://' . $host;
+$ogTitle = $ogTitle ?? $fullTitle;
+$ogDescription = $ogDescription ?? ('Website Resmi ' . $siteName . ', ' . $address . '. Layanan Rawat Jalan, UGD 24 Jam, Posyandu ILP, Jadwal Dokter, dan Berita Kesehatan.');
+$ogImagePath = $ogImage ?? 'assets/images/gedung-puskesmas.jpg';
+$ogImageUrl = str_starts_with($ogImagePath, 'http') ? $ogImagePath : ($baseOrigin . '/' . ltrim($ogImagePath, '/'));
+$ogUrl = $baseOrigin . ($_SERVER['REQUEST_URI'] ?? '/');
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -20,9 +28,28 @@ $waUgd = formatPhoneWa(setting('whatsapp_ugd', '6281278905678'));
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($fullTitle) ?></title>
-    <meta name="description" content="Website Resmi <?= e($siteName) ?>, <?= e($address) ?>. Layanan Rawat Jalan, UGD 24 Jam, Posyandu ILP, Jadwal Dokter, dan Berita Kesehatan.">
+    <meta name="description" content="<?= e($ogDescription) ?>">
     <link rel="icon" type="image/png" href="assets/images/logo-puskesmas.png">
+    <link rel="shortcut icon" type="image/png" href="assets/images/logo-puskesmas.png">
     <link rel="apple-touch-icon" href="assets/images/logo-puskesmas.png">
+
+    <!-- Open Graph / WhatsApp / Facebook Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= e($siteName) ?>">
+    <meta property="og:title" content="<?= e($ogTitle) ?>">
+    <meta property="og:description" content="<?= e($ogDescription) ?>">
+    <meta property="og:image" content="<?= e($ogImageUrl) ?>">
+    <meta property="og:image:secure_url" content="<?= e($ogImageUrl) ?>">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="<?= e($ogUrl) ?>">
+
+    <!-- Twitter / X Preview -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= e($ogTitle) ?>">
+    <meta name="twitter:description" content="<?= e($ogDescription) ?>">
+    <meta name="twitter:image" content="<?= e($ogImageUrl) ?>">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

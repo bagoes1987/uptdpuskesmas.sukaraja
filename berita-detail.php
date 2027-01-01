@@ -25,11 +25,17 @@ $relStmt = $pdo->prepare("SELECT * FROM posts WHERE status = 'published' AND id 
 $relStmt->execute([$post['id']]);
 $relatedPosts = $relStmt->fetchAll();
 
+$img = (!empty($post['image']) && file_exists(__DIR__ . '/' . $post['image'])) ? $post['image'] : 'assets/images/gedung-puskesmas.jpg';
 $pageTitle = $post['title'];
 $activePage = 'berita';
+$ogTitle = $post['title'] . ' — ' . setting('site_name', 'UPTD Puskesmas Sukaraja');
+$ogDescription = trim(strip_tags($post['excerpt'] ?: $post['content']));
+if (mb_strlen($ogDescription) > 160) {
+    $ogDescription = mb_substr($ogDescription, 0, 157) . '...';
+}
+$ogImage = $img;
 require_once __DIR__ . '/includes/header.php';
 
-$img = (!empty($post['image']) && file_exists(__DIR__ . '/' . $post['image'])) ? $post['image'] : 'assets/images/gedung-puskesmas.jpg';
 $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $currentUrl = $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . ($_SERVER['REQUEST_URI'] ?? '');
 $waShare = 'https://wa.me/?text=' . urlencode($post['title'] . ' — ' . $currentUrl);
