@@ -2,6 +2,10 @@
 storage/*.sqlite
 .hallmark/
 
+# File proposal & logo pribadi lokal
+Proposal-Penawaran-Website-UPTD-Puskesmas-Sukaraja.pdf
+logo-bagoestech.jpg
+
 # OS & Editor
 .DS_Store
 Thumbs.db
